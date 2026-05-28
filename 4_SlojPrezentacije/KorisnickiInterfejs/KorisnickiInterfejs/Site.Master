@@ -1,0 +1,81 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="KorisnickiInterfejs.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="sr">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title><%: Page.Title %> - Dispecing Transport</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <style>
+        .dropdown:hover .dropdown-menu { display: block; margin-top: 0; }
+    </style>
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Path="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" runat="server" href="~/Pocetna.aspx">Dispecing Transport</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" runat="server" href="~/Pocetna.aspx">Pocetna</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Korisnici</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" runat="server" href="~/KorisnikUnos.aspx">Novi korisnik</a></li>
+                                <li><a class="dropdown-item" runat="server" href="~/KorisnikLista.aspx">Lista korisnika</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Vozaci</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" runat="server" href="~/VozacUnos.aspx">Novi vozac</a></li>
+                                <li><a class="dropdown-item" runat="server" href="~/VozacLista.aspx">Lista vozaca</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Kamioni</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" runat="server" href="~/KamionUnos.aspx">Novi kamion</a></li>
+                                <li><a class="dropdown-item" runat="server" href="~/KamionLista.aspx">Lista kamiona</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Nalozi</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" runat="server" href="~/NalogUnos.aspx">Novi nalog</a></li>
+                                <li><a class="dropdown-item" runat="server" href="~/NalogLista.aspx">Svi nalozi</a></li>
+                                <li><a class="dropdown-item" runat="server" href="~/NalogDodela.aspx">Dodeli nalog</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" runat="server" href="~/Odjava.aspx">Odjava</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container mt-4">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+
+        <footer class="text-center mt-4 mb-2">
+            <p>&copy; <%: DateTime.Now.Year %> - Dispecing Transport System</p>
+        </footer>
+    </form>
+</body>
+</html>

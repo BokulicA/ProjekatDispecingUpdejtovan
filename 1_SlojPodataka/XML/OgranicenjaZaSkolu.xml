@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Ogranicenja>
+  <DispecingTransport>
+    <RegistracijaKamiona>
+      <MinimalanBrojKaraktera>5</MinimalanBrojKaraktera>
+      <MaksimalanBrojKaraktera>12</MaksimalanBrojKaraktera>
+      <PorukaGreske>Registracija mora imati izmedju 5 i 12 karaktera.</PorukaGreske>
+    </RegistracijaKamiona>
+    <NosivostKamiona>
+      <MinimalnaNosivost>0.5</MinimalnaNosivost>
+      <MaksimalnaNosivost>50</MaksimalnaNosivost>
+      <PorukaGreske>Nosivost kamiona mora biti izmedju 0.5 i 50 tona.</PorukaGreske>
+    </NosivostKamiona>
+    <BrojTelefona>
+      <MinimalanBrojCifara>9</MinimalanBrojCifara>
+      <MaksimalanBrojCifara>10</MaksimalanBrojCifara>
+      <PorukaGreske>Broj telefona mora imati 9 ili 10 cifara.</PorukaGreske>
+    </BrojTelefona>
+    <StatusiNaloga>
+      <Status naziv="Kreiran">Nalog je kreiran od strane klijenta, ceka dodelu.</Status>
+      <Status naziv="Dodeljen">Nalog je dodeljen vozacu i kamionu od strane dispecera.</Status>
+      <Status naziv="Otkazan">Nalog je otkazan.</Status>
+    </StatusiNaloga>
+    <TipoviKorisnika>
+      <Tip naziv="Admin">Administrator sistema.</Tip>
+      <Tip naziv="Dispečer">Dispečer - dodeljuje transportne naloge vozacima.</Tip>
+      <Tip naziv="Klijent">Klijent - kreira transportne naloge.</Tip>
+    </TipoviKorisnika>
+  </DispecingTransport>
+</Ogranicenja>

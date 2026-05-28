@@ -1,0 +1,277 @@
+-- =============================================
+-- Brisanje stare baze ako postoji
+-- =============================================
+IF EXISTS (SELECT name FROM sys.databases WHERE name = 'DispecingTransport')
+BEGIN
+    ALTER DATABASE DispecingTransport SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE DispecingTransport;
+END
+GO
+
+-- =============================================
+-- Kreiranje baze
+-- =============================================
+CREATE DATABASE DispecingTransport;
+GO
+
+USE DispecingTransport;
+GO
+
+-- =============================================
+-- TABELE
+-- =============================================
+
+CREATE TABLE Korisnik (
+    KorisnikID    INT IDENTITY(1,1) PRIMARY KEY,
+    Ime           NVARCHAR(50)  NOT NULL,
+    Prezime       NVARCHAR(50)  NOT NULL,
+    KorisnickoIme NVARCHAR(50)  NOT NULL UNIQUE,
+    Lozinka       NVARCHAR(100) NOT NULL,
+    TipKorisnika  NVARCHAR(20)  NOT NULL
+);
+GO
+
+CREATE TABLE Kamion (
+    Registracija NVARCHAR(12) PRIMARY KEY,
+    Marka        NVARCHAR(50) NOT NULL,
+    Nosivost     DECIMAL(5,2) NOT NULL
+);
+GO
+
+CREATE TABLE Vozac (
+    VozacID      INT IDENTITY(1,1) PRIMARY KEY,
+    Ime          NVARCHAR(50) NOT NULL,
+    Prezime      NVARCHAR(50) NOT NULL,
+    BrojTelefona NVARCHAR(15) NOT NULL
+);
+GO
+
+CREATE TABLE TransportniNalog (
+    NalogID            INT IDENTITY(1,1) PRIMARY KEY,
+    Naziv              NVARCHAR(100) NOT NULL,
+    PolaznaDestinacija NVARCHAR(100) NOT NULL,
+    KrajnjaDestinacija NVARCHAR(100) NOT NULL,
+    Nosivost           DECIMAL(5,2)  NOT NULL,
+    KlijentID          INT           NOT NULL REFERENCES Korisnik(KorisnikID),
+    VozacID            INT           NULL     REFERENCES Vozac(VozacID),
+    Registracija       NVARCHAR(12)  NULL     REFERENCES Kamion(Registracija),
+    DatumKreiranja     DATETIME      NOT NULL DEFAULT GETDATE(),
+    Status             NVARCHAR(20)  NOT NULL DEFAULT N'Kreiran'
+);
+GO
+
+-- =============================================
+-- STORED PROCEDURE - Korisnici
+-- =============================================
+
+CREATE PROCEDURE DajSveKorisnike
+AS
+    SELECT * FROM Korisnik ORDER BY Prezime, Ime;
+GO
+
+CREATE PROCEDURE DajKorisnikaPoID
+    @KorisnikID INT
+AS
+    SELECT * FROM Korisnik WHERE KorisnikID = @KorisnikID;
+GO
+
+CREATE PROCEDURE DajKorisnikaPoKorisnickomImenu
+    @KorisnickoIme NVARCHAR(50)
+AS
+    SELECT * FROM Korisnik WHERE KorisnickoIme = @KorisnickoIme;
+GO
+
+CREATE PROCEDURE NoviKorisnik
+    @Ime           NVARCHAR(50),
+    @Prezime       NVARCHAR(50),
+    @KorisnickoIme NVARCHAR(50),
+    @Lozinka       NVARCHAR(100),
+    @TipKorisnika  NVARCHAR(20)
+AS
+    INSERT INTO Korisnik (Ime, Prezime, KorisnickoIme, Lozinka, TipKorisnika)
+    VALUES (@Ime, @Prezime, @KorisnickoIme, @Lozinka, @TipKorisnika);
+GO
+
+CREATE PROCEDURE IzmeniKorisnika
+    @KorisnikID    INT,
+    @Ime           NVARCHAR(50),
+    @Prezime       NVARCHAR(50),
+    @KorisnickoIme NVARCHAR(50),
+    @Lozinka       NVARCHAR(100)
+AS
+    UPDATE Korisnik
+    SET Ime           = @Ime,
+        Prezime       = @Prezime,
+        KorisnickoIme = @KorisnickoIme,
+        Lozinka       = @Lozinka
+    WHERE KorisnikID = @KorisnikID;
+GO
+
+-- =============================================
+-- STORED PROCEDURE - Vozaci
+-- =============================================
+
+CREATE PROCEDURE DajSveVozace
+AS
+    SELECT * FROM Vozac ORDER BY Prezime, Ime;
+GO
+
+CREATE PROCEDURE DajVozacaPoID
+    @VozacID INT
+AS
+    SELECT * FROM Vozac WHERE VozacID = @VozacID;
+GO
+
+CREATE PROCEDURE NoviVozac
+    @Ime          NVARCHAR(50),
+    @Prezime      NVARCHAR(50),
+    @BrojTelefona NVARCHAR(15)
+AS
+    INSERT INTO Vozac (Ime, Prezime, BrojTelefona)
+    VALUES (@Ime, @Prezime, @BrojTelefona);
+GO
+
+CREATE PROCEDURE IzmeniVozaca
+    @VozacID      INT,
+    @Ime          NVARCHAR(50),
+    @Prezime      NVARCHAR(50),
+    @BrojTelefona NVARCHAR(15)
+AS
+    UPDATE Vozac
+    SET Ime          = @Ime,
+        Prezime      = @Prezime,
+        BrojTelefona = @BrojTelefona
+    WHERE VozacID = @VozacID;
+GO
+
+-- =============================================
+-- STORED PROCEDURE - Kamioni
+-- =============================================
+
+CREATE PROCEDURE DajSveKamione
+AS
+    SELECT * FROM Kamion ORDER BY Registracija;
+GO
+
+CREATE PROCEDURE DajKamionPoRegistraciji
+    @Registracija NVARCHAR(12)
+AS
+    SELECT * FROM Kamion WHERE Registracija = @Registracija;
+GO
+
+CREATE PROCEDURE NoviKamion
+    @Registracija NVARCHAR(12),
+    @Marka        NVARCHAR(50),
+    @Nosivost     DECIMAL(5,2)
+AS
+    INSERT INTO Kamion (Registracija, Marka, Nosivost)
+    VALUES (@Registracija, @Marka, @Nosivost);
+GO
+
+CREATE PROCEDURE IzmeniKamion
+    @StaraRegistracija NVARCHAR(12),
+    @Registracija      NVARCHAR(12),
+    @Marka             NVARCHAR(50),
+    @Nosivost          DECIMAL(5,2)
+AS
+    UPDATE Kamion
+    SET Registracija = @Registracija,
+        Marka        = @Marka,
+        Nosivost     = @Nosivost
+    WHERE Registracija = @StaraRegistracija;
+GO
+
+-- =============================================
+-- STORED PROCEDURE - Transportni nalozi
+-- =============================================
+
+CREATE PROCEDURE DajSveNaloge
+AS
+    SELECT * FROM TransportniNalog ORDER BY DatumKreiranja DESC;
+GO
+
+CREATE PROCEDURE DajKreiraneNaloge
+AS
+    SELECT * FROM TransportniNalog
+    WHERE Status = N'Kreiran'
+    ORDER BY DatumKreiranja DESC;
+GO
+
+CREATE PROCEDURE DajNalogePoKlijentu
+    @KlijentID INT
+AS
+    SELECT * FROM TransportniNalog
+    WHERE KlijentID = @KlijentID
+    ORDER BY DatumKreiranja DESC;
+GO
+
+CREATE PROCEDURE DajNalogPoID
+    @NalogID INT
+AS
+    SELECT * FROM TransportniNalog WHERE NalogID = @NalogID;
+GO
+
+CREATE PROCEDURE NoviTransportniNalog
+    @Naziv              NVARCHAR(100),
+    @PolaznaDestinacija NVARCHAR(100),
+    @KrajnjaDestinacija NVARCHAR(100),
+    @Nosivost           DECIMAL(5,2),
+    @KlijentID          INT
+AS
+    INSERT INTO TransportniNalog
+        (Naziv, PolaznaDestinacija, KrajnjaDestinacija, Nosivost, KlijentID, Status, DatumKreiranja)
+    VALUES
+        (@Naziv, @PolaznaDestinacija, @KrajnjaDestinacija, @Nosivost, @KlijentID, N'Kreiran', GETDATE());
+GO
+
+CREATE PROCEDURE DodeliNalog
+    @NalogID      INT,
+    @VozacID      INT,
+    @Registracija NVARCHAR(12)
+AS
+    UPDATE TransportniNalog
+    SET VozacID      = @VozacID,
+        Registracija = @Registracija,
+        Status       = N'Dodeljen'
+    WHERE NalogID = @NalogID AND Status = N'Kreiran';
+GO
+
+-- =============================================
+-- STORED PROCEDURE - Brisanje
+-- =============================================
+
+CREATE PROCEDURE ObrisiKamion
+    @Registracija NVARCHAR(12)
+AS
+    DELETE FROM Kamion WHERE Registracija = @Registracija;
+GO
+
+CREATE PROCEDURE ObrisiVozaca
+    @VozacID INT
+AS
+    DELETE FROM Vozac WHERE VozacID = @VozacID;
+GO
+
+CREATE PROCEDURE ObrisiKorisnika
+    @KorisnikID INT
+AS
+    DELETE FROM Korisnik WHERE KorisnikID = @KorisnikID;
+GO
+USE DispecingTransport;
+
+INSERT INTO Korisnik (Ime, Prezime, KorisnickoIme, Lozinka, TipKorisnika)
+VALUES
+    (N'Marko', N'Markovic', N'admin',     N'admin123', N'Admin'),
+    (N'Petar', N'Petrovic', N'dispecer1', N'disp123',  N'Dispečer'),
+    (N'Ana',   N'Anic',     N'klijent1',  N'klij123',  N'Klijent');
+
+INSERT INTO Kamion (Registracija, Marka, Nosivost)
+VALUES
+    (N'NS-001-AB', N'Mercedes Actros', 20.00),
+    (N'BG-123-CD', N'Volvo FH',        25.00),
+    (N'NI-456-EF', N'MAN TGX',         18.50);
+
+INSERT INTO Vozac (Ime, Prezime, BrojTelefona)
+VALUES
+    (N'Nikola', N'Nikolic', N'0641234567'),
+    (N'Milan',  N'Milic',   N'0697654321');

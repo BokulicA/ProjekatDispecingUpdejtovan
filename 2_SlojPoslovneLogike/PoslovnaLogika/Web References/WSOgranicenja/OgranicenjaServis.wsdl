@@ -1,0 +1,772 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tvojprojekat.rs/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tvojprojekat.rs/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tvojprojekat.rs/">
+      <s:element name="Ping">
+        <s:complexType />
+      </s:element>
+      <s:element name="PingResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PingResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MinimalanUzrastGodina">
+        <s:complexType />
+      </s:element>
+      <s:element name="MinimalanUzrastGodinaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="MinimalanUzrastGodinaResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MaksimalanUzrastGodina">
+        <s:complexType />
+      </s:element>
+      <s:element name="MaksimalanUzrastGodinaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="MaksimalanUzrastGodinaResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PorukaStarost">
+        <s:complexType />
+      </s:element>
+      <s:element name="PorukaStarostResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PorukaStarostResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DajGrupe">
+        <s:complexType />
+      </s:element>
+      <s:element name="DajGrupeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DajGrupeResult" type="tns:ArrayOfGrupaDto" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfGrupaDto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GrupaDto" nillable="true" type="tns:GrupaDto" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GrupaDto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Naziv" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MinGodina" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MaxGodina" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Opis" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="MaksimalanBrojDecePoGrupi">
+        <s:complexType />
+      </s:element>
+      <s:element name="MaksimalanBrojDecePoGrupiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="MaksimalanBrojDecePoGrupiResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DozvoliPrelazakKapaciteta">
+        <s:complexType />
+      </s:element>
+      <s:element name="DozvoliPrelazakKapacitetaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DozvoliPrelazakKapacitetaResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PorukaKapacitetPun">
+        <s:complexType />
+      </s:element>
+      <s:element name="PorukaKapacitetPunResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PorukaKapacitetPunResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ObaveznaPolja">
+        <s:complexType />
+      </s:element>
+      <s:element name="ObaveznaPoljaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ObaveznaPoljaResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="PorukaAkoNedostaje">
+        <s:complexType />
+      </s:element>
+      <s:element name="PorukaAkoNedostajeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PorukaAkoNedostajeResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DajStatuse">
+        <s:complexType />
+      </s:element>
+      <s:element name="DajStatuseResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DajStatuseResult" type="tns:ArrayOfStatusDto" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfStatusDto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="StatusDto" nillable="true" type="tns:StatusDto" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="StatusDto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Naziv" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Opis" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="KriterijumiPrednosti">
+        <s:complexType />
+      </s:element>
+      <s:element name="KriterijumiPrednostiResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="KriterijumiPrednostiResult" type="tns:ArrayOfKriterijumDto" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfKriterijumDto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="KriterijumDto" nillable="true" type="tns:KriterijumDto" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="KriterijumDto">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Opis" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Bodovi" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="MinimalanBrojBodovaZaUpis">
+        <s:complexType />
+      </s:element>
+      <s:element name="MinimalanBrojBodovaZaUpisResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="MinimalanBrojBodovaZaUpisResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PorukaNemaBodova">
+        <s:complexType />
+      </s:element>
+      <s:element name="PorukaNemaBodovaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PorukaNemaBodovaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DelimicnoPrihvatanjeDozvoljeno">
+        <s:complexType />
+      </s:element>
+      <s:element name="DelimicnoPrihvatanjeDozvoljenoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DelimicnoPrihvatanjeDozvoljenoResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DelimicnoPrihvatanjeNacin">
+        <s:complexType />
+      </s:element>
+      <s:element name="DelimicnoPrihvatanjeNacinResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DelimicnoPrihvatanjeNacinResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PorukaAkoNemaMesta">
+        <s:complexType />
+      </s:element>
+      <s:element name="PorukaAkoNemaMestaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PorukaAkoNemaMestaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidirajUzrastZaGrupu">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="datumRodjenja" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="skolskaGodina" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="zeljenaGrupa" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ValidirajUzrastZaGrupuResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ValidirajUzrastZaGrupuResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="PingSoapIn">
+    <wsdl:part name="parameters" element="tns:Ping" />
+  </wsdl:message>
+  <wsdl:message name="PingSoapOut">
+    <wsdl:part name="parameters" element="tns:PingResponse" />
+  </wsdl:message>
+  <wsdl:message name="MinimalanUzrastGodinaSoapIn">
+    <wsdl:part name="parameters" element="tns:MinimalanUzrastGodina" />
+  </wsdl:message>
+  <wsdl:message name="MinimalanUzrastGodinaSoapOut">
+    <wsdl:part name="parameters" element="tns:MinimalanUzrastGodinaResponse" />
+  </wsdl:message>
+  <wsdl:message name="MaksimalanUzrastGodinaSoapIn">
+    <wsdl:part name="parameters" element="tns:MaksimalanUzrastGodina" />
+  </wsdl:message>
+  <wsdl:message name="MaksimalanUzrastGodinaSoapOut">
+    <wsdl:part name="parameters" element="tns:MaksimalanUzrastGodinaResponse" />
+  </wsdl:message>
+  <wsdl:message name="PorukaStarostSoapIn">
+    <wsdl:part name="parameters" element="tns:PorukaStarost" />
+  </wsdl:message>
+  <wsdl:message name="PorukaStarostSoapOut">
+    <wsdl:part name="parameters" element="tns:PorukaStarostResponse" />
+  </wsdl:message>
+  <wsdl:message name="DajGrupeSoapIn">
+    <wsdl:part name="parameters" element="tns:DajGrupe" />
+  </wsdl:message>
+  <wsdl:message name="DajGrupeSoapOut">
+    <wsdl:part name="parameters" element="tns:DajGrupeResponse" />
+  </wsdl:message>
+  <wsdl:message name="MaksimalanBrojDecePoGrupiSoapIn">
+    <wsdl:part name="parameters" element="tns:MaksimalanBrojDecePoGrupi" />
+  </wsdl:message>
+  <wsdl:message name="MaksimalanBrojDecePoGrupiSoapOut">
+    <wsdl:part name="parameters" element="tns:MaksimalanBrojDecePoGrupiResponse" />
+  </wsdl:message>
+  <wsdl:message name="DozvoliPrelazakKapacitetaSoapIn">
+    <wsdl:part name="parameters" element="tns:DozvoliPrelazakKapaciteta" />
+  </wsdl:message>
+  <wsdl:message name="DozvoliPrelazakKapacitetaSoapOut">
+    <wsdl:part name="parameters" element="tns:DozvoliPrelazakKapacitetaResponse" />
+  </wsdl:message>
+  <wsdl:message name="PorukaKapacitetPunSoapIn">
+    <wsdl:part name="parameters" element="tns:PorukaKapacitetPun" />
+  </wsdl:message>
+  <wsdl:message name="PorukaKapacitetPunSoapOut">
+    <wsdl:part name="parameters" element="tns:PorukaKapacitetPunResponse" />
+  </wsdl:message>
+  <wsdl:message name="ObaveznaPoljaSoapIn">
+    <wsdl:part name="parameters" element="tns:ObaveznaPolja" />
+  </wsdl:message>
+  <wsdl:message name="ObaveznaPoljaSoapOut">
+    <wsdl:part name="parameters" element="tns:ObaveznaPoljaResponse" />
+  </wsdl:message>
+  <wsdl:message name="PorukaAkoNedostajeSoapIn">
+    <wsdl:part name="parameters" element="tns:PorukaAkoNedostaje" />
+  </wsdl:message>
+  <wsdl:message name="PorukaAkoNedostajeSoapOut">
+    <wsdl:part name="parameters" element="tns:PorukaAkoNedostajeResponse" />
+  </wsdl:message>
+  <wsdl:message name="DajStatuseSoapIn">
+    <wsdl:part name="parameters" element="tns:DajStatuse" />
+  </wsdl:message>
+  <wsdl:message name="DajStatuseSoapOut">
+    <wsdl:part name="parameters" element="tns:DajStatuseResponse" />
+  </wsdl:message>
+  <wsdl:message name="KriterijumiPrednostiSoapIn">
+    <wsdl:part name="parameters" element="tns:KriterijumiPrednosti" />
+  </wsdl:message>
+  <wsdl:message name="KriterijumiPrednostiSoapOut">
+    <wsdl:part name="parameters" element="tns:KriterijumiPrednostiResponse" />
+  </wsdl:message>
+  <wsdl:message name="MinimalanBrojBodovaZaUpisSoapIn">
+    <wsdl:part name="parameters" element="tns:MinimalanBrojBodovaZaUpis" />
+  </wsdl:message>
+  <wsdl:message name="MinimalanBrojBodovaZaUpisSoapOut">
+    <wsdl:part name="parameters" element="tns:MinimalanBrojBodovaZaUpisResponse" />
+  </wsdl:message>
+  <wsdl:message name="PorukaNemaBodovaSoapIn">
+    <wsdl:part name="parameters" element="tns:PorukaNemaBodova" />
+  </wsdl:message>
+  <wsdl:message name="PorukaNemaBodovaSoapOut">
+    <wsdl:part name="parameters" element="tns:PorukaNemaBodovaResponse" />
+  </wsdl:message>
+  <wsdl:message name="DelimicnoPrihvatanjeDozvoljenoSoapIn">
+    <wsdl:part name="parameters" element="tns:DelimicnoPrihvatanjeDozvoljeno" />
+  </wsdl:message>
+  <wsdl:message name="DelimicnoPrihvatanjeDozvoljenoSoapOut">
+    <wsdl:part name="parameters" element="tns:DelimicnoPrihvatanjeDozvoljenoResponse" />
+  </wsdl:message>
+  <wsdl:message name="DelimicnoPrihvatanjeNacinSoapIn">
+    <wsdl:part name="parameters" element="tns:DelimicnoPrihvatanjeNacin" />
+  </wsdl:message>
+  <wsdl:message name="DelimicnoPrihvatanjeNacinSoapOut">
+    <wsdl:part name="parameters" element="tns:DelimicnoPrihvatanjeNacinResponse" />
+  </wsdl:message>
+  <wsdl:message name="PorukaAkoNemaMestaSoapIn">
+    <wsdl:part name="parameters" element="tns:PorukaAkoNemaMesta" />
+  </wsdl:message>
+  <wsdl:message name="PorukaAkoNemaMestaSoapOut">
+    <wsdl:part name="parameters" element="tns:PorukaAkoNemaMestaResponse" />
+  </wsdl:message>
+  <wsdl:message name="ValidirajUzrastZaGrupuSoapIn">
+    <wsdl:part name="parameters" element="tns:ValidirajUzrastZaGrupu" />
+  </wsdl:message>
+  <wsdl:message name="ValidirajUzrastZaGrupuSoapOut">
+    <wsdl:part name="parameters" element="tns:ValidirajUzrastZaGrupuResponse" />
+  </wsdl:message>
+  <wsdl:portType name="OgranicenjaServisSoap">
+    <wsdl:operation name="Ping">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Provera da li servis radi.</wsdl:documentation>
+      <wsdl:input message="tns:PingSoapIn" />
+      <wsdl:output message="tns:PingSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MinimalanUzrastGodina">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Minimalan uzrast u godinama (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:MinimalanUzrastGodinaSoapIn" />
+      <wsdl:output message="tns:MinimalanUzrastGodinaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MaksimalanUzrastGodina">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Maksimalan uzrast u godinama (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:MaksimalanUzrastGodinaSoapIn" />
+      <wsdl:output message="tns:MaksimalanUzrastGodinaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PorukaStarost">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Poruka greške za starosno ograničenje (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:PorukaStarostSoapIn" />
+      <wsdl:output message="tns:PorukaStarostSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DajGrupe">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Lista definisanih grupa sa granicama uzrasta (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:DajGrupeSoapIn" />
+      <wsdl:output message="tns:DajGrupeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MaksimalanBrojDecePoGrupi">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Maksimalan broj dece po grupi (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:MaksimalanBrojDecePoGrupiSoapIn" />
+      <wsdl:output message="tns:MaksimalanBrojDecePoGrupiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DozvoliPrelazakKapaciteta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Da li je dozvoljen prelazak preko kapaciteta (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:DozvoliPrelazakKapacitetaSoapIn" />
+      <wsdl:output message="tns:DozvoliPrelazakKapacitetaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PorukaKapacitetPun">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Poruka kada je kapacitet grupe pun (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:PorukaKapacitetPunSoapIn" />
+      <wsdl:output message="tns:PorukaKapacitetPunSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ObaveznaPolja">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Obavezna polja prijave (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:ObaveznaPoljaSoapIn" />
+      <wsdl:output message="tns:ObaveznaPoljaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PorukaAkoNedostaje">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Poruka ako nedostaju obavezna polja (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:PorukaAkoNedostajeSoapIn" />
+      <wsdl:output message="tns:PorukaAkoNedostajeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DajStatuse">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Definisani statusi prijave (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:DajStatuseSoapIn" />
+      <wsdl:output message="tns:DajStatuseSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="KriterijumiPrednosti">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Lista kriterijuma sa bodovima (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:KriterijumiPrednostiSoapIn" />
+      <wsdl:output message="tns:KriterijumiPrednostiSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MinimalanBrojBodovaZaUpis">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Minimalan broj bodova potreban za upis (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:MinimalanBrojBodovaZaUpisSoapIn" />
+      <wsdl:output message="tns:MinimalanBrojBodovaZaUpisSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PorukaNemaBodova">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Poruka kada nema dovoljno bodova (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:PorukaNemaBodovaSoapIn" />
+      <wsdl:output message="tns:PorukaNemaBodovaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DelimicnoPrihvatanjeDozvoljeno">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Da li je dozvoljeno delimično prihvatanje (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:DelimicnoPrihvatanjeDozvoljenoSoapIn" />
+      <wsdl:output message="tns:DelimicnoPrihvatanjeDozvoljenoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DelimicnoPrihvatanjeNacin">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Način delimičnog prihvatanja (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:DelimicnoPrihvatanjeNacinSoapIn" />
+      <wsdl:output message="tns:DelimicnoPrihvatanjeNacinSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PorukaAkoNemaMesta">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Poruka kada nema mesta u željenoj grupi (iz XML-a).</wsdl:documentation>
+      <wsdl:input message="tns:PorukaAkoNemaMestaSoapIn" />
+      <wsdl:output message="tns:PorukaAkoNemaMestaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidirajUzrastZaGrupu">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Provera da li uzrast na 1. septembar šk. godine odgovara željenoj grupi.</wsdl:documentation>
+      <wsdl:input message="tns:ValidirajUzrastZaGrupuSoapIn" />
+      <wsdl:output message="tns:ValidirajUzrastZaGrupuSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="OgranicenjaServisSoap" type="tns:OgranicenjaServisSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Ping">
+      <soap:operation soapAction="http://tvojprojekat.rs/Ping" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MinimalanUzrastGodina">
+      <soap:operation soapAction="http://tvojprojekat.rs/MinimalanUzrastGodina" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MaksimalanUzrastGodina">
+      <soap:operation soapAction="http://tvojprojekat.rs/MaksimalanUzrastGodina" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PorukaStarost">
+      <soap:operation soapAction="http://tvojprojekat.rs/PorukaStarost" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DajGrupe">
+      <soap:operation soapAction="http://tvojprojekat.rs/DajGrupe" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MaksimalanBrojDecePoGrupi">
+      <soap:operation soapAction="http://tvojprojekat.rs/MaksimalanBrojDecePoGrupi" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DozvoliPrelazakKapaciteta">
+      <soap:operation soapAction="http://tvojprojekat.rs/DozvoliPrelazakKapaciteta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PorukaKapacitetPun">
+      <soap:operation soapAction="http://tvojprojekat.rs/PorukaKapacitetPun" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObaveznaPolja">
+      <soap:operation soapAction="http://tvojprojekat.rs/ObaveznaPolja" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PorukaAkoNedostaje">
+      <soap:operation soapAction="http://tvojprojekat.rs/PorukaAkoNedostaje" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DajStatuse">
+      <soap:operation soapAction="http://tvojprojekat.rs/DajStatuse" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="KriterijumiPrednosti">
+      <soap:operation soapAction="http://tvojprojekat.rs/KriterijumiPrednosti" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MinimalanBrojBodovaZaUpis">
+      <soap:operation soapAction="http://tvojprojekat.rs/MinimalanBrojBodovaZaUpis" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PorukaNemaBodova">
+      <soap:operation soapAction="http://tvojprojekat.rs/PorukaNemaBodova" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DelimicnoPrihvatanjeDozvoljeno">
+      <soap:operation soapAction="http://tvojprojekat.rs/DelimicnoPrihvatanjeDozvoljeno" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DelimicnoPrihvatanjeNacin">
+      <soap:operation soapAction="http://tvojprojekat.rs/DelimicnoPrihvatanjeNacin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PorukaAkoNemaMesta">
+      <soap:operation soapAction="http://tvojprojekat.rs/PorukaAkoNemaMesta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidirajUzrastZaGrupu">
+      <soap:operation soapAction="http://tvojprojekat.rs/ValidirajUzrastZaGrupu" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="OgranicenjaServisSoap12" type="tns:OgranicenjaServisSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Ping">
+      <soap12:operation soapAction="http://tvojprojekat.rs/Ping" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MinimalanUzrastGodina">
+      <soap12:operation soapAction="http://tvojprojekat.rs/MinimalanUzrastGodina" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MaksimalanUzrastGodina">
+      <soap12:operation soapAction="http://tvojprojekat.rs/MaksimalanUzrastGodina" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PorukaStarost">
+      <soap12:operation soapAction="http://tvojprojekat.rs/PorukaStarost" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DajGrupe">
+      <soap12:operation soapAction="http://tvojprojekat.rs/DajGrupe" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MaksimalanBrojDecePoGrupi">
+      <soap12:operation soapAction="http://tvojprojekat.rs/MaksimalanBrojDecePoGrupi" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DozvoliPrelazakKapaciteta">
+      <soap12:operation soapAction="http://tvojprojekat.rs/DozvoliPrelazakKapaciteta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PorukaKapacitetPun">
+      <soap12:operation soapAction="http://tvojprojekat.rs/PorukaKapacitetPun" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObaveznaPolja">
+      <soap12:operation soapAction="http://tvojprojekat.rs/ObaveznaPolja" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PorukaAkoNedostaje">
+      <soap12:operation soapAction="http://tvojprojekat.rs/PorukaAkoNedostaje" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DajStatuse">
+      <soap12:operation soapAction="http://tvojprojekat.rs/DajStatuse" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="KriterijumiPrednosti">
+      <soap12:operation soapAction="http://tvojprojekat.rs/KriterijumiPrednosti" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MinimalanBrojBodovaZaUpis">
+      <soap12:operation soapAction="http://tvojprojekat.rs/MinimalanBrojBodovaZaUpis" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PorukaNemaBodova">
+      <soap12:operation soapAction="http://tvojprojekat.rs/PorukaNemaBodova" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DelimicnoPrihvatanjeDozvoljeno">
+      <soap12:operation soapAction="http://tvojprojekat.rs/DelimicnoPrihvatanjeDozvoljeno" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DelimicnoPrihvatanjeNacin">
+      <soap12:operation soapAction="http://tvojprojekat.rs/DelimicnoPrihvatanjeNacin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PorukaAkoNemaMesta">
+      <soap12:operation soapAction="http://tvojprojekat.rs/PorukaAkoNemaMesta" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidirajUzrastZaGrupu">
+      <soap12:operation soapAction="http://tvojprojekat.rs/ValidirajUzrastZaGrupu" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="OgranicenjaServis">
+    <wsdl:port name="OgranicenjaServisSoap" binding="tns:OgranicenjaServisSoap">
+      <soap:address location="https://localhost:44388/OgranicenjaServis.asmx" />
+    </wsdl:port>
+    <wsdl:port name="OgranicenjaServisSoap12" binding="tns:OgranicenjaServisSoap12">
+      <soap12:address location="https://localhost:44388/OgranicenjaServis.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
